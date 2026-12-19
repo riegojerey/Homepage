@@ -1,11 +1,12 @@
+const basePath = '/Homepage'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',  // Required for static site generation
-  images: {
-    unoptimized: true, // Required for static export
-  },
-  basePath: '/Homepage', // Updated to match new repository name
-  assetPrefix: '/Homepage/', // Updated to match new repository name
+  output: 'export', // static site for GitHub Pages
+  images: { unoptimized: true },
+  basePath,
+  assetPrefix: basePath + '/',
+  env: { NEXT_PUBLIC_BASE_PATH: basePath }, // plain <img> tags are not auto-prefixed
 }
 
-module.exports = nextConfig 
+module.exports = nextConfig

@@ -1,0 +1,7 @@
+root = Project("ALPR Plate Manager", meta, summary, stack, null, [dia], links)
+meta = Meta("Exoid Robotics")
+summary = Summary("A small web app for managing the licence plates that Home Assistant's plate recognition watches for.")
+stack = Stack(["Python", "Flask", "Docker", "Home Assistant"])
+dia = Diagram("alpr")
+links = Links([code])
+code = Link("Code", "https://github.com/riegojerey/ExoidPlateManager")

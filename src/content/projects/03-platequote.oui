@@ -1,0 +1,7 @@
+root = Project("PlateQuote", meta, summary, stack, null, [editor, pdf], links)
+meta = Meta("Own product", "In development")
+summary = Summary("Quotations for 3D-print shops: import an STL or 3MF file, price it from printer and material presets, and send a signed A4 PDF.")
+stack = Stack(["TypeScript", "Web Workers", "Capacitor (Android)"])
+editor = Shot("projects/platequote-editor.webp", "The PlateQuote editor on a phone in dark mode: customer fields and an area to import an STL or 3MF file.", "Editor, sample data", 540, 699)
+pdf = Shot("projects/platequote-pdf.webp", "A generated PlateQuote quotation PDF for a sample print shop, with line items, totals, terms and a signature.", "Generated PDF, sample data", 700, 990)
+links = Links([], "Code is private.")
