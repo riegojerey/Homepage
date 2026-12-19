@@ -20,8 +20,16 @@ describe.skipIf(!have)('out/index.html', () => {
   )
 
   it('has summary and stack text in static HTML', () => {
-    expect(html).toContain('NTAG 424 DNA')
-    expect(html).toContain('far less than camera monitoring')
+    expect(html).toContain('licence plates that Home Assistant')
+  })
+
+  it.each(['tapin', 'NTAG', 'classroom attendance', 'Working demo'])('has no private trace %s', (s) =>
+    expect(html.toLowerCase()).not.toContain(s.toLowerCase()),
+  )
+
+  it('has no tapin file names in out/', () => {
+    const names = (readdirSync(out, { recursive: true }) as string[]).filter((f) => /tapin/i.test(f))
+    expect(names).toEqual([])
   })
 
   it.each(['Your Portfolio', 'Kanagawa Theme', 'resume.pdf'])('does not contain %s', (s) => expect(html).not.toContain(s))

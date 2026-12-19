@@ -3,7 +3,7 @@ import { Tag, TagBlock } from '@openuidev/react-components'
 
 const groups: [string, string[]][] = [
   ['Hardware', ['Circuit design (KiCad)', 'NI Multisim', 'PLCs (Delta, Siemens, Mitsubishi)', '3D printing and CAD']],
-  ['Embedded', ['Arduino', 'Raspberry Pi', 'C/C++', 'NFC (NTAG 424 DNA)']],
+  ['Embedded', ['Arduino', 'Raspberry Pi', 'C/C++', 'NFC']],
   ['Software', ['Python', 'TypeScript/JavaScript', 'Kotlin', 'FastAPI', 'Flask', 'PostgreSQL']],
   ['Systems', ['Linux', 'Docker', 'Home Assistant', 'Proxmox']],
 ]

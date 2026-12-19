@@ -23,7 +23,7 @@ set `OPENUI_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 NEXT_TELEMETRY_DISABLED=1` local
 
 - `src/content/projects/NN-slug.oui`: one OpenUI Lang program per project; the `NN` prefix sets the order.
 - `src/openui/library.tsx`: the portfolio component library (`Project`, `Meta`, `Summary`, `Role`, `Stack`, `Shot`, `Diagram`, `Link`, `Links`).
-- `src/openui/diagrams.tsx`: the inline SVG diagrams (`tapin`, `alpr`, `pid`).
+- `src/openui/diagrams.tsx`: the inline SVG diagrams (`alpr`, `pid`).
 - `src/tokens.ts`, `src/openui/theme.ts`: Kanagawa Lotus (light) and Wave (dark) tokens and the OpenUI theme.
 - `src/app/page.tsx`: page shell (header, Experience, Skills, Contact).
 

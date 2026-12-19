@@ -13,7 +13,7 @@ export const Meta = defineComponent({
   description: 'Who the project was for, and its status. Status is only set when the owner gave one.',
   props: z.object({
     organisation: z.string(),
-    status: z.enum(['Working demo', 'Live', 'In development']).optional(),
+    status: z.enum(['Live', 'In development']).optional(),
   }),
   component: ({ props }) => (
     <div className="meta">
@@ -22,7 +22,7 @@ export const Meta = defineComponent({
         <Tag
           text={props.status}
           size="sm"
-          variant={props.status === 'Live' ? 'success' : props.status === 'Working demo' ? 'info' : 'neutral'}
+          variant={props.status === 'Live' ? 'success' : 'neutral'}
         />
       )}
     </div>

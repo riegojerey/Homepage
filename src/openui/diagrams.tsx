@@ -35,12 +35,6 @@ function horizontal(s: Spec): Layout {
 }
 
 const specs: Record<string, Spec> = {
-  tapin: {
-    label:
-      'Diagram of how tapin works. An NTAG 424 DNA tag, one per room, is tapped by the Kotlin Android app (NFC tap). The app sends the tap to the server, FastAPI with Postgres in Docker, over HTTPS. The server feeds the admin console (room map, alerts, reports) live.',
-    nodes: [{ title: 'Tag', lines: ['NTAG 424 DNA', 'one per room'] }, { title: 'Android app', lines: ['Kotlin, reads the tag'] }, { title: 'Server', lines: ['FastAPI + Postgres', 'Docker'] }, { title: 'Admin console', lines: ['room map, alerts,', 'reports'] }],
-    caps: ['NFC tap', 'HTTPS', 'live'],
-  },
   alpr: {
     label:
       'Diagram of the ALPR setup. A camera sends images to ALPR running on CodeProject.AI. It passes plate text to Home Assistant, which checks the watched plates kept in the Flask Plate Manager.',
@@ -56,7 +50,7 @@ const specs: Record<string, Spec> = {
   },
 }
 
-export const diagramIds = Object.keys(specs) as ['tapin', 'alpr', 'pid']
+export const diagramIds = Object.keys(specs) as ['alpr', 'pid']
 
 function Svg({ l, label, cls }: { l: Layout; label: string; cls: string }) {
   return (

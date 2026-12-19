@@ -17,7 +17,7 @@ const ALLOWED_URLS = [
 ]
 
 describe('project content', () => {
-  it('finds six projects', () => expect(files).toHaveLength(6))
+  it('finds five projects', () => expect(files).toHaveLength(5))
 
   it('NN prefixes are unique and contiguous from 01', () => {
     const nums = files.map((f) => f.slice(0, 2))
@@ -48,9 +48,5 @@ describe('project content', () => {
     it('only links to allowed URLs', () => {
       for (const url of src.match(/https?:\/\/[^\s"')]+/g) ?? []) expect(ALLOWED_URLS).toContain(url)
     })
-  })
-
-  it('tapin uses the tapin diagram', () => {
-    expect(readFileSync(join(dir, files[0]), 'utf8')).toContain('Diagram("tapin")')
   })
 })

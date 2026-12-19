@@ -66,7 +66,8 @@ try {
   const page = await ctx.newPage()
   await page.goto(origin + '/Homepage/')
   const tops = []
-  for (let i = 0; i < 3; i++) tops.push((await page.locator('.openui-tag-block').first().locator('.openui-tag').nth(i).boundingBox())?.y)
+  const block = page.locator('.openui-tag-block', { has: page.locator('.openui-tag:nth-child(3)') }).first()
+  for (let i = 0; i < 3; i++) tops.push((await block.locator('.openui-tag').nth(i).boundingBox())?.y)
   console.log(`no-JS: first three Stack tag tops ${tops.join(', ')}`)
   if (tops.some((t) => t === undefined || Math.abs(t - tops[0]) > 1)) problems.push(`no-JS: Stack tags not on one row (tops ${tops.join(', ')})`)
   await ctx.close()
