@@ -30,12 +30,21 @@ The design brief for the portfolio at https://riegojerey.github.io/Homepage/. Re
 | Quote Maker | Exoid Robotics (home automation) | Smart-home quotations: pick a tier or services, type device counts, download one signed PDF with Bill of Quantities, Proforma Invoice and DUPA pages. | https://riegojerey.github.io/quotemaker/ (live) and its repo |
 | PlateQuote | Own product, in development | Quotations for 3D-print shops: import STL/3MF, price parts from printer/material presets, signed A4 PDF, share to Messenger; Android app via Capacitor. | Private: no link |
 | ExoiDuino Blocks | Exoid Robotics | Block-based programming for Arduino (Uno, Nano, Mega): digital/analog I/O, serial, motors, sensors, PID blocks. | github.com/riegojerey/exoidduinoblocks |
-| ExoidPlateManager | Exoid Robotics | Flask web app that manages licence plates for Home Assistant's plate recognition (ALPR). Python, Flask, Docker. | github.com/riegojerey/ExoidPlateManager |
+| ALPR Plate Manager (repo ExoidPlateManager) | Exoid Robotics | Flask web app that manages licence plates for Home Assistant's plate recognition (ALPR). Python, Flask, Docker. | github.com/riegojerey/ExoidPlateManager |
 | PID ball-and-beam | Personal / school | A ball balanced on a beam by a PID loop; Arduino C++, 3D-printed parts, tunable gains. | github.com/riegojerey/PID-Beam-Ball-balance |
 
 Screenshots available (demo/sample data only): tapin console and phone, Quote Maker editor and PDF pages,
 PlateQuote editor and PDF. **No hardware photos exist** (owner, 2026-12-19): hardware projects get a drawn diagram,
 captioned as a diagram, never a fake photo.
+
+## Design decisions (owner, 2026-12-19)
+
+- Layout: recruiter-scan split (sticky left column with name, role, nav, contact; work scrolls on the right),
+  with an end-to-end system diagram for tapin.
+- Built on OpenUI (thesysdev/openui), static only: OpenUI React primitives and theme, project content written as
+  OpenUI Lang and rendered by OpenUI's Renderer. No AI, no model calls, no API key; stays on GitHub Pages.
+- PID ball-and-beam: course project for Feedback and Control Systems; the 3D-printed parts are adapted from an
+  Electronoobs design, and the page says so.
 
 ## Must not
 
