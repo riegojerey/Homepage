@@ -86,7 +86,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .diagram .dh { display: none; }
 @container (min-width: 560px) {
   .diagram .dv { display: none; }
-  .diagram .dh { display: block; }
+  .diagram .dh { display: block; max-width: 600px; margin-inline: auto; } /* = viewBox width: never upscale */
 }
 .diagram .node rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
 .diagram .t { font: 600 17px var(--font-sans), sans-serif; fill: var(--text); }
