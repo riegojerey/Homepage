@@ -26,7 +26,7 @@ h1 { font-size: clamp(48px, 13vw, 76px); line-height: 1; letter-spacing: -0.01em
 .role { font-size: 19px; font-weight: 600; line-height: 1.45; margin: 0 0 16px; }
 .role span { display: block; font-weight: 500; color: var(--muted); }
 .one { font-size: 17px; color: var(--muted); max-width: 36ch; margin: 0 0 28px; }
-.toc { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.toc { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .toc a {
   display: flex; align-items: center; gap: 16px; color: var(--muted); text-decoration: none;
   font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 0;
@@ -48,7 +48,8 @@ section h2 { font-size: 40px; line-height: 1.1; margin-bottom: 24px; }
 .intro { font-size: 17px; color: var(--muted); max-width: 62ch; margin: 48px 0 0; }
 
 @media (min-width: 1024px) {
-  .wrap { display: grid; grid-template-columns: minmax(380px, 480px) minmax(0, 1fr); gap: 72px; padding: 0 clamp(40px, 6.7vw, 96px); }
+  .wrap { display: grid; grid-template-columns: clamp(300px, 38vw - 70px, 480px) minmax(0, 1fr); gap: clamp(48px, 5vw, 72px); padding: 0 clamp(32px, 10vw - 70px, 96px); }
+  h1 { font-size: clamp(48px, 5.3vw, 76px); }
   .side { position: sticky; top: 0; height: 100vh; min-height: 560px; padding: 88px 0 56px; display: flex; flex-direction: column; }
   .side nav { margin-bottom: auto; }
   .toc { flex-direction: column; flex-wrap: nowrap; gap: 14px; margin: 0; padding-bottom: 28px; }
@@ -69,16 +70,24 @@ section h2 { font-size: 40px; line-height: 1.1; margin-bottom: 24px; }
 .project .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
 .project .note { color: var(--muted); font-size: 15px; }
 .out { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.visuals { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 20px; }
-.shots { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; flex: 1 1 260px; min-width: 0; }
+.visuals { display: grid; gap: 20px; margin-top: 20px; }
+.shots { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; min-width: 0; }
+.shot.wide { flex: 1 1 100%; }
+.shot.tall { flex: 0 0 auto; width: min(100%, 260px); }
 .shot, .diagram, .exp-shots figure { margin: 0; }
-.shot img { display: block; width: auto; max-width: 100%; height: auto; max-height: 200px; border: 1px solid var(--border); border-radius: 6px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
 /* Diagrams */
-.diagrams { flex: 0 1 340px; min-width: 0; }
+.diagrams { min-width: 0; container-type: inline-size; }
 .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 10px; }
 .diagram svg { display: block; width: 100%; height: auto; }
+.diagram .dv { max-width: 340px; }
+.diagram .dh { display: none; }
+@container (min-width: 560px) {
+  .diagram .dv { display: none; }
+  .diagram .dh { display: block; }
+}
 .diagram .node rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
 .diagram .t { font: 600 17px var(--font-sans), sans-serif; fill: var(--text); }
 .diagram .s, .diagram .cap { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

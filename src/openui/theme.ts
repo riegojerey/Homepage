@@ -1,4 +1,4 @@
-import { createTheme, defaultLightTheme, type Theme } from '@openuidev/react-components/theme'
+import { createTheme, defaultDarkTheme, defaultLightTheme, type Theme } from '@openuidev/react-components/theme'
 import { dark, light, type Palette } from '../tokens'
 
 const SANS = 'var(--font-sans), system-ui, sans-serif'
@@ -66,3 +66,8 @@ const roles = (t: Palette): Theme => ({
 
 export const lightTheme = createTheme(roles(light))
 export const darkTheme = createTheme(roles(dark))
+
+// Same variables ThemeProvider writes at runtime, emitted statically so the first paint is already themed.
+const kebab = (s: string) => s.replace(/([a-z])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z])/g, '$1-$2').replace(/([a-z])(\d)/g, '$1-$2').toLowerCase()
+const vars = (t: Theme) => Object.entries(t).filter(([, v]) => typeof v === 'string').map(([k, v]) => `--openui-${kebab(k)}:${v}`).join(';')
+export const openuiThemeCss = `:root{${vars({ ...defaultLightTheme, ...lightTheme })}}@media (prefers-color-scheme:dark){:root{${vars({ ...defaultDarkTheme, ...darkTheme })}}}`

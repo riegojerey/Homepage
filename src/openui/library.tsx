@@ -67,7 +67,7 @@ export const Shot = defineComponent({
     height: z.number(),
   }),
   component: ({ props }) => (
-    <figure className="shot">
+    <figure className={props.width > props.height ? "shot wide" : "shot tall"}>
       <a href={`${BASE}/${props.src}`} target="_blank" rel="noopener noreferrer" title="Open full size">
         <img src={`${BASE}/${props.src}`} alt={props.alt} width={props.width} height={props.height} loading="lazy" decoding="async" />
       </a>

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import { Providers } from '../site/Providers'
+import { openuiThemeCss } from '../openui/theme'
 import { tokensCss } from '../tokens'
+import './openui-components.css'
 import './globals.css'
 
 // next/font downloads these at build time and self-hosts them: no runtime font requests.
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: tokensCss }} />
+        <style dangerouslySetInnerHTML={{ __html: tokensCss + openuiThemeCss }} />
       </head>
       <body>
         <Providers>{children}</Providers>
