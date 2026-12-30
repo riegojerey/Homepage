@@ -1,19 +1,18 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { Mail } from 'lucide-react'
+import { FileText, Mail } from 'lucide-react'
 import { Nav } from '../site/Nav'
 import { ProjectView } from '../site/ProjectView'
 import { Skills } from '../site/Skills'
-import { FacebookIcon, GitHubIcon, LinkedInIcon, XIcon } from '../site/Icons'
+import { GitHubIcon, LinkedInIcon } from '../site/Icons'
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const EMAIL = 'mailto:riegojere@gmail.com'
-const social = [
-  { label: 'GitHub', href: 'https://github.com/riegojerey', Icon: GitHubIcon },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/riego-terte-210164173/', Icon: LinkedInIcon },
-  { label: 'Facebook', href: 'https://www.facebook.com/RiegoJere', Icon: FacebookIcon },
-  { label: 'X', href: 'https://twitter.com/RiegoJere', Icon: XIcon },
-]
+// TODO(cv): point this at a CV PDF once a clean one exists (no home address, birth date or phone number).
+const CV_REQUEST = 'mailto:riegojere@gmail.com?subject=CV%20request'
+const LINKEDIN = 'https://www.linkedin.com/in/riego-terte-210164173/'
+const GITHUB = 'https://github.com/riegojerey'
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 // Each project is a static OpenUI Lang program; the NN- filename prefix sets the order.
 // Read at build time on the server; ProjectView (a client component) renders it with OpenUI's Renderer.
@@ -23,41 +22,64 @@ const projects = readdirSync(dir)
   .sort()
   .map((f) => ({ id: f, source: readFileSync(join(dir, f), 'utf8') }))
 
+const facts: [string, string, string][] = [
+  ['Now', 'R&D Director', 'Exoid Robotics'],
+  ['Also', 'Founder', 'Digitap Systems'],
+  ['Studied', 'BS ECE', 'National University, 2020'],
+  ['Presented', 'ITC-CSCC 2019', 'Research presenter, Jeju, Korea'],
+]
+
 export default function Home() {
   return (
     <>
       <a className="skip" href="#content">Skip to content</a>
       <div className="wrap">
         <header className="side">
-          <h1>Riego Jeremy Terte</h1>
-          <p className="role">
-            R&amp;D Director, Exoid Robotics
-            <span>Founder, Digitap Systems</span>
-          </p>
-          <p className="one">Electronics engineer. I design circuits and write the firmware, apps and servers around them.</p>
-          <Nav />
-          <div className="foot">
-            {/* TODO(resume): add a Resume button here once a clean resume PDF exists. */}
-            <a className="btn" href={EMAIL}>
-              <Mail size={18} strokeWidth={2} aria-hidden="true" />
-              Email
-            </a>
-            {social.slice(0, 2).map(({ label, href, Icon }) => (
-              <a className="ic" key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
-                <Icon />
+          <div className="side-top">
+            <h1>Riego Jeremy Terte</h1>
+            <p className="title">Electronics engineer</p>
+            <p className="headline">I design the circuit, write the firmware, and build the software around it.</p>
+            {/* TODO(availability): wording not yet confirmed by the owner (see PRODUCT.md). */}
+            <p className="avail">
+              <span className="dot" aria-hidden="true" />
+              Open to conversations with engineering teams
+            </p>
+            <div className="cta">
+              <a className="btn primary" href={EMAIL}>
+                <Mail size={17} strokeWidth={2} aria-hidden="true" />
+                Email me
               </a>
-            ))}
+              <a className="btn icon" href={LINKEDIN} aria-label="LinkedIn" title="LinkedIn" {...ext}>
+                <LinkedInIcon />
+              </a>
+              <a className="btn icon" href={GITHUB} aria-label="GitHub" title="GitHub" {...ext}>
+                <GitHubIcon />
+              </a>
+            </div>
+            <a className="cv" href={CV_REQUEST}>
+              <FileText size={16} strokeWidth={2} aria-hidden="true" />
+              Request my CV by email
+            </a>
           </div>
+          <Nav />
+          <p className="where">Based in the Philippines</p>
         </header>
 
         <main id="content">
-          <p className="intro">
-            BS Electronics and Communications Engineering, National University, Manila. Research presenter at ITC-CSCC 2019 in Jeju,
-            Korea. Below is what I&apos;ve built, newest first.
-          </p>
+          <dl className="facts">
+            {facts.map(([k, a, b]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>
+                  <strong>{a}</strong>
+                  <span>{b}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
 
           <section id="work" aria-labelledby="work-h">
-            <h2 id="work-h">Work</h2>
+            <h2 id="work-h">Selected work</h2>
             {projects.map((p) => (
               <ProjectView key={p.id} source={p.source} />
             ))}
@@ -65,16 +87,32 @@ export default function Home() {
 
           <section id="experience" aria-labelledby="experience-h">
             <h2 id="experience-h">Experience</h2>
-            <ul className="exp">
-              {/* TODO(dates): start year for the two roles below; no date is shown until the owner supplies it. */}
-              <li>R&amp;D Director, Exoid Robotics</li>
-              <li>Founder, Digitap Systems</li>
+            {/* TODO(dates): start years for Exoid Robotics and Digitap Systems; no date is shown until the owner gives them. */}
+            <ol className="exp">
               <li>
-                Research presenter, 34th ITC-CSCC, Jeju Shinhwa World, Korea, June 2019
+                <div className="exp-head">
+                  <h3>R&amp;D Director</h3>
+                  <span className="org">Exoid Robotics</span>
+                </div>
+                <p>Quote Maker, ExoiDuino Blocks and ALPR Plate Manager above were built for Exoid Robotics.</p>
+              </li>
+              <li>
+                <div className="exp-head">
+                  <h3>Founder</h3>
+                  <span className="org">Digitap Systems</span>
+                </div>
+                <p>A research and development company in the Philippines that builds hardware and software products.</p>
+              </li>
+              <li>
+                <div className="exp-head">
+                  <h3>Research presenter</h3>
+                  <span className="org">34th ITC-CSCC, Jeju Shinhwa World, Korea</span>
+                  <span className="when">June 2019</span>
+                </div>
                 <div className="exp-shots">
                   <figure>
                     <img src={`${BASE}/experience/itc-cscc-presenting.webp`} alt="Three attendees wearing badges in front of the ITC-CSCC 2019 backdrop in Jeju" width={800} height={800} loading="lazy" decoding="async" />
-                    <figcaption>Presenting at ITC-CSCC 2019</figcaption>
+                    <figcaption>At ITC-CSCC 2019</figcaption>
                   </figure>
                   <figure>
                     <img src={`${BASE}/experience/itc-cscc-materials.webp`} alt="The ITC-CSCC 2019 programme booklet and a name badge on a table" width={900} height={510} loading="lazy" decoding="async" />
@@ -82,9 +120,20 @@ export default function Home() {
                   </figure>
                 </div>
               </li>
-              <li>Project Engineer Trainee, Shuttle Marine Electro-Mechanical Training Center, February to April 2019</li>
-              <li>BS Electronics and Communications Engineering, National University, Manila, 2020</li>
-            </ul>
+              <li>
+                <div className="exp-head">
+                  <h3>Project Engineer Trainee</h3>
+                  <span className="org">Shuttle Marine Electro-Mechanical Training Center</span>
+                  <span className="when">Feb to Apr 2019</span>
+                </div>
+              </li>
+            </ol>
+            <h3 className="sub-h">Education</h3>
+            <div className="exp-head edu">
+              <strong>BS Electronics and Communications Engineering</strong>
+              <span className="org">National University, Manila</span>
+              <span className="when">2020</span>
+            </div>
           </section>
 
           <section id="skills" aria-labelledby="skills-h">
@@ -94,24 +143,30 @@ export default function Home() {
 
           <section id="contact" aria-labelledby="contact-h">
             <h2 id="contact-h">Contact</h2>
-            <p>The quickest way to reach me is email.</p>
-            <ul className="contact">
-              <li>
-                <a href={EMAIL}>
-                  <Mail size={18} strokeWidth={2} aria-hidden="true" />
-                  riegojere@gmail.com
-                </a>
-              </li>
-              {social.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    <Icon />
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="contact-lede">Hiring for an engineering role, or want to talk about a project? Email is the quickest way to reach me.</p>
+            <div className="cta">
+              <a className="btn primary" href={EMAIL}>
+                <Mail size={17} strokeWidth={2} aria-hidden="true" />
+                riegojere@gmail.com
+              </a>
+              <a className="btn" href={LINKEDIN} {...ext}>
+                <LinkedInIcon />
+                LinkedIn
+              </a>
+              <a className="btn" href={GITHUB} {...ext}>
+                <GitHubIcon />
+                GitHub
+              </a>
+              <a className="btn" href={CV_REQUEST}>
+                <FileText size={16} strokeWidth={2} aria-hidden="true" />
+                Request CV
+              </a>
+            </div>
           </section>
+          <footer className="foot">
+            <span>Riego Jeremy Terte, electronics engineer</span>
+            <a href="https://github.com/riegojerey/Homepage" {...ext}>Source of this site</a>
+          </footer>
         </main>
       </div>
     </>

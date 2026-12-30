@@ -1,35 +1,37 @@
-// Single source for colour tokens. Light = Kanagawa Lotus, dark = Kanagawa Wave.
+// Single source for colour tokens. Light = white and navy; dark = deep navy. One blue accent.
 // Plain data (no React) so the server layout can turn it into CSS and the client can build the OpenUI theme.
 export const light = {
-  bg: '#F3F0E7',
-  surface: '#FBF9F3',
-  text: '#1F1F28',
-  muted: '#5D5B6A',
-  border: '#DCD6C6',
-  chip: '#E7E2D4',
-  accent: '#4D699B',
-  accentHover: '#3C5582',
-  accentBg: '#EAEDF3',
-  onAccent: '#FBF9F3',
-  copper: '#B5652B',
-  liveFg: '#296F41', // brief's #2F7A4C is 4.31:1 on #DDEDE2; darkened to pass 4.5:1
-  liveBg: '#DDEDE2',
+  bg: '#FFFFFF',
+  surface: '#F6F8FB',
+  text: '#0B1F3A', // navy: headings, names, emphasis
+  body: '#334155', // running text
+  muted: '#5B6472',
+  border: '#E2E7EE',
+  chip: '#EEF2F7',
+  accent: '#1D4ED8',
+  accentHover: '#1E40AF',
+  accentBg: '#EAF0FD',
+  onAccent: '#FFFFFF',
+  trace: '#1D4ED8', // diagram traces and pads
+  liveFg: '#166534',
+  liveBg: '#DCFCE7',
 }
 export type Palette = typeof light
 export const dark: Palette = {
-  bg: '#1F1F28',
-  surface: '#2A2A37',
-  text: '#DCD7BA',
-  muted: '#A6A69C',
-  border: '#363646',
-  chip: '#363646',
-  accent: '#7E9CD8',
-  accentHover: '#9DB4E4',
-  accentBg: '#2B3350',
-  onAccent: '#1F1F28',
-  copper: '#E6A06A',
-  liveFg: '#98BB6C',
-  liveBg: '#2B3626',
+  bg: '#0B1220',
+  surface: '#111A2B',
+  text: '#E6EDF6',
+  body: '#C3CDDA',
+  muted: '#98A4B5',
+  border: '#22304A',
+  chip: '#1A2539',
+  accent: '#7EA6FF',
+  accentHover: '#A3C0FF',
+  accentBg: '#16233F',
+  onAccent: '#0B1220',
+  trace: '#7EA6FF',
+  liveFg: '#86EFAC',
+  liveBg: '#123224',
 }
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())

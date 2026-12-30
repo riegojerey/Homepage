@@ -1,5 +1,5 @@
 root = Project("PID ball-and-beam", meta, summary, stack, null, [dia], links)
-meta = Meta("Feedback and Control Systems course project")
+meta = Meta("Course project, Feedback and Control Systems")
 summary = Summary("An Arduino reads a ping-pong ball's distance with an ultrasonic sensor and a PID loop tilts the beam with a servo to hold the ball in the middle. The 3D-printed parts are adapted from an Electronoobs design.")
 stack = Stack(["Arduino C++", "PID control", "3D printing"])
 dia = Diagram("pid")

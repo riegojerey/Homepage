@@ -1,4 +1,4 @@
-root = Project("Quote Maker", meta, summary, stack, null, [editor, pdf], links)
+root = Project("Quote Maker", meta, summary, stack, null, [pdf, editor], links)
 meta = Meta("Exoid Robotics", "Live")
 summary = Summary("Smart-home quotations for Exoid's home automation service. Pick a package or tick services, type device counts, and download one signed PDF with a Bill of Quantities, a Proforma Invoice and a unit price analysis for each item.")
 stack = Stack(["JavaScript", "PDF generation"])

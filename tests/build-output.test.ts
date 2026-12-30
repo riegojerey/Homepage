@@ -15,9 +15,16 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;')
 describe.skipIf(!have)('out/index.html', () => {
   it.each(titles)('contains project title %s', (t) => expect(html).toContain(esc(t)))
 
-  it.each(['R&D Director, Exoid Robotics', 'Founder, Digitap Systems', 'riegojere@gmail.com'])('contains %s', (s) =>
-    expect(html).toContain(esc(s)),
-  )
+  it('contains riegojere@gmail.com', () => expect(html).toContain('riegojere@gmail.com'))
+
+  // The fact row (first screen) names both current roles, role first, organisation under it.
+  it.each([
+    ['R&D Director', 'Exoid Robotics'],
+    ['Founder', 'Digitap Systems'],
+  ])('fact row has %s, %s', (role, org) => {
+    const facts = html.match(/<dl class="facts">(.*?)<\/dl>/)?.[1] ?? ''
+    expect(facts).toContain(`<strong>${esc(role)}</strong><span>${org}</span>`)
+  })
 
   it('has summary and stack text in static HTML', () => {
     expect(html).toContain('licence plates that Home Assistant')
@@ -33,6 +40,27 @@ describe.skipIf(!have)('out/index.html', () => {
   })
 
   it.each(['Your Portfolio', 'Kanagawa Theme', 'resume.pdf'])('does not contain %s', (s) => expect(html).not.toContain(s))
+
+  // Hiring audience (PRODUCT.md, 2026-12-30)
+  it.each([
+    'I design the circuit, write the firmware, and build the software around it.',
+    'Open to conversations with engineering teams',
+    'mailto:riegojere@gmail.com?subject=CV%20request',
+    'https://www.linkedin.com/in/riego-terte-210164173/',
+  ])('first screen has %s', (s) => expect(html).toContain(esc(s)))
+
+  it.each(['facebook.com', 'twitter.com', 'x.com/'])('does not link %s', (s) => expect(html).not.toContain(s))
+
+  it('lists hardware proof before the in-development app', () => {
+    const at = (t: string) => html.indexOf(esc(t))
+    expect(at('Quote Maker')).toBeLessThan(at('ExoiDuino Blocks'))
+    expect(at('PID ball-and-beam')).toBeLessThan(at('PlateQuote'))
+  })
+
+  it('has exactly one h1, the name', () => {
+    const h1s = [...html.matchAll(/<h1[^>]*>(.*?)<\/h1>/g)].map((m) => m[1])
+    expect(h1s).toEqual(['Riego Jeremy Terte'])
+  })
 
   it('has no percentage skill values', () => expect(html).not.toMatch(/>\s*\d{1,3}\s*%\s*</))
 
