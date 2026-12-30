@@ -1,5 +1,5 @@
 root = Project("Quote Maker", meta, summary, stack, null, [pdf, editor], links)
-meta = Meta("Exoid Robotics", "Live")
+meta = Meta("Exoid Robotics")
 summary = Summary("Smart-home quotations for Exoid's home automation service. Pick a package or tick services, type device counts, and download one signed PDF with a Bill of Quantities, a Proforma Invoice and a unit price analysis for each item.")
 stack = Stack(["JavaScript", "PDF generation"])
 editor = Shot("projects/quotemaker-editor.webp", "The Quote Maker editor with sample data: client and project fields, a Standard, Premium or Elite package choice, and priced service sections.", "Editor, sample data", 1200, 1594)

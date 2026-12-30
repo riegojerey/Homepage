@@ -10,21 +10,15 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 // Leaf components first: a parent's schema refers to them with `.ref`.
 export const Meta = defineComponent({
   name: 'Meta',
-  description: 'Who the project was for, and its status. Status is only set when the owner gave one.',
+  description: 'Who the project was for, and its status. Status is only set when the owner gave one. No "Live" status: the owner removed it (2026-12-30); an "Open the app" link says it instead.',
   props: z.object({
     organisation: z.string(),
-    status: z.enum(['Live', 'In development']).optional(),
+    status: z.enum(['In development']).optional(),
   }),
   component: ({ props }) => (
     <div className="meta">
       <span>{props.organisation}</span>
-      {props.status && (
-        <Tag
-          text={props.status}
-          size="sm"
-          variant={props.status === 'Live' ? 'success' : 'neutral'}
-        />
-      )}
+      {props.status && <Tag text={props.status} size="sm" variant="neutral" />}
     </div>
   ),
 })

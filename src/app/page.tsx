@@ -40,10 +40,7 @@ export default function Home() {
             <p className="title">Electronics engineer</p>
             <p className="headline">I design the circuit, write the firmware, and build the software around it.</p>
             {/* TODO(availability): wording not yet confirmed by the owner (see PRODUCT.md). */}
-            <p className="avail">
-              <span className="dot" aria-hidden="true" />
-              Open to conversations with engineering teams
-            </p>
+            <p className="avail">Open to conversations with engineering teams</p>
             <div className="cta">
               <a className="btn primary" href={EMAIL}>
                 <Mail size={17} strokeWidth={2} aria-hidden="true" />
@@ -62,7 +59,6 @@ export default function Home() {
             </a>
           </div>
           <Nav />
-          <p className="where">Based in the Philippines</p>
         </header>
 
         <main id="content">
@@ -164,7 +160,6 @@ export default function Home() {
             </div>
           </section>
           <footer className="foot">
-            <span>Riego Jeremy Terte, electronics engineer</span>
             <a href="https://github.com/riegojerey/Homepage" {...ext}>Source of this site</a>
           </footer>
         </main>

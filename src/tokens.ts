@@ -13,8 +13,6 @@ export const light = {
   accentBg: '#EAF0FD',
   onAccent: '#FFFFFF',
   trace: '#1D4ED8', // diagram traces and pads
-  liveFg: '#166534',
-  liveBg: '#DCFCE7',
 }
 export type Palette = typeof light
 export const dark: Palette = {
@@ -30,8 +28,6 @@ export const dark: Palette = {
   accentBg: '#16233F',
   onAccent: '#0B1220',
   trace: '#7EA6FF',
-  liveFg: '#86EFAC',
-  liveBg: '#123224',
 }
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())

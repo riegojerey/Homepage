@@ -62,6 +62,17 @@ describe.skipIf(!have)('out/index.html', () => {
     expect(h1s).toEqual(['Riego Jeremy Terte'])
   })
 
+  // Owner removals, 2026-12-30 (PRODUCT.md "Owner removals"): no status dots, no green, no repeated lines.
+  it.each(['class="dot"', 'Based in the Philippines', 'Riego Jeremy Terte, electronics engineer', '>Live<'])(
+    'does not contain removed %s',
+    (s) => expect(html).not.toContain(s),
+  )
+
+  it('uses no green: no success tag variant and no green colour tokens', () => {
+    expect(html).not.toMatch(/openui-tag[^"]*success/)
+    for (const g of ['#16a34a', '#166534', '#DCFCE7', '#86EFAC', '#123224']) expect(html.toLowerCase()).not.toContain(g.toLowerCase())
+  })
+
   it('has no percentage skill values', () => expect(html).not.toMatch(/>\s*\d{1,3}\s*%\s*</))
 
   it('root-relative src/href start with /Homepage/', () => {

@@ -58,6 +58,13 @@ Quote Maker editor and PDF pages, ExoiDuino editor, PlateQuote editor and PDF. *
   project content written as OpenUI Lang and rendered by OpenUI's Renderer. No AI, no model calls, no API key; stays
   on GitHub Pages. PID ball-and-beam's 3D-printed parts are adapted from an Electronoobs design, and the page says so.
 
+## Owner removals (do not add back)
+
+- 2026-12-30: the green availability dot, and the green "Live" status tag on Quote Maker. Standing rule: no status
+  dots, no "live" pills, no green indicator colours anywhere on the page.
+- 2026-12-30: repeated lines: "Based in the Philippines" in the sidebar, and "Riego Jeremy Terte, electronics
+  engineer" in the footer. Standing rule: say each fact once.
+
 ## Must not
 
 - No self-rated skill percentages, radar charts or star/fork counts.

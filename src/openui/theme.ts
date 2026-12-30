@@ -30,7 +30,6 @@ const roles = (t: Palette): Theme => ({
   highlightStrong: t.border,
   highlightIntense: t.border,
   infoBackground: t.accentBg,
-  successBackground: t.liveBg,
   // text
   textNeutralPrimary: t.text,
   textNeutralSecondary: t.muted,
@@ -38,7 +37,6 @@ const roles = (t: Palette): Theme => ({
   textNeutralLink: t.accent,
   textBrand: t.accent,
   textInfoPrimary: t.accent,
-  textSuccessPrimary: t.liveFg,
   // text on accent
   textAccentPrimary: t.onAccent,
   textAccentSecondary: t.onAccent,
@@ -57,7 +55,6 @@ const roles = (t: Palette): Theme => ({
   borderAccentEmphasis: t.accent,
   borderAccentSelected: t.accent,
   borderInfo: t.accent,
-  borderSuccess: t.liveFg,
   // shape
   radiusS: '6px',
   radiusM: '10px',
