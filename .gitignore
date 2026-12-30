@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal documents never belong in this public repo
+*resume*.pdf
+*Resume*.pdf
+*cv*.pdf
+*CV*.pdf

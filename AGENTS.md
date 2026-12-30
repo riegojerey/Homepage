@@ -52,13 +52,14 @@ Never run `next dev` as a long-lived job. For a visual check, build and use `che
 - No hardware photos exist: hardware projects get a diagram captioned as a diagram.
 - tapin is private: no tapin text, files or links anywhere in `out/`.
 - The old `src/editable-stuff/resume.pdf` (home address, birth date, phone numbers, referees' numbers)
-  must never be re-added or linked. It was deleted in e818eab, but older commits still contain it.
+  must never be re-added or linked. It was purged from all history on 2026-12-30.
 
 ## Git and deploy
 
 - Branch `main`; a push to `main` deploys via GitHub Actions (`deploy.yml`: Node 20, `npm ci`,
   `npm run build`, upload `out/`). Pushing is publishing: only with the owner's approval.
-- As of 2026-12-30, local `main` is 8 commits ahead of `origin/main` (the OpenUI redesign), not pushed.
+- History was rewritten on 2026-12-30 (git filter-repo) to remove the old resume PDF. Clones made
+  before that must be deleted and re-cloned, never pulled and pushed (that would put the file back).
 - Commit messages: short imperative summary, optional `File: detail` prefix (see `git log`).
 - `.scratch/` (design research, review shots, measurement scripts) is excluded via `.git/info/exclude`.
 
