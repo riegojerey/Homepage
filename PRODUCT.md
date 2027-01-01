@@ -25,6 +25,7 @@ The design brief for the portfolio at https://riegojerey.github.io/Homepage/. Re
 | Project Engineer Trainee, Shuttle Marine Electro-Mechanical Training Center, February to April 2019 | resume.pdf |
 | Based in the Philippines (country only, no city or address) | resume.pdf |
 | Email riegojere@gmail.com; GitHub riegojerey; LinkedIn riego-terte-210164173 | live page |
+| In the ITC-CSCC 2019 group photo, the owner is the person on the left | owner, 2027-01-01 |
 
 Facebook (RiegoJere) and X (RiegoJere) exist but are left off the page for the hiring audience (2026-12-30).
 
@@ -44,6 +45,18 @@ Quote Maker editor and PDF pages, ExoiDuino editor, PlateQuote editor and PDF. *
 
 ## Design decisions
 
+- 2027-01-01 (owner approved the review fixes):
+  - Each project with screenshots leads with one readable crop at full card width, never shown above its real pixel
+    width; its link opens the uncropped image (`Shot`'s optional `full`). Other screenshots are 200px-tall
+    thumbnails. Crops are cut from the existing sample-data screenshots and their captions say what the link opens.
+  - The email address is shown as text under the sidebar buttons, because a mailto button does nothing on a machine
+    with no mail app. From 1024px the Contact section keeps only the email button (the sidebar shows the rest).
+  - Small labels (fact row, Education, skill groups) are sentence case, no letter-spacing. Each section after
+    Selected work opens with a rule that starts as a 32x2 accent trace, the same mark as the current nav link.
+  - Link previews: Open Graph and Twitter tags, image `public/og.png` (1200x630), made by `scripts/make-og.mjs`.
+  - Hardware card: left out until the owner supplies a board of their own. The boards in the public
+    `riegojerey/engineering` repo (pc-volume-controller, LED) were built by the coding agent and must not be shown as
+    the owner's circuit work.
 - 2026-12-30 (owner picked "sketch A with B's headline and fact row"):
   - Sticky left column on desktop: name, "Electronics engineer", the headline "I design the circuit, write the
     firmware, and build the software around it.", the availability line, buttons (Email me, LinkedIn, GitHub,
@@ -85,3 +98,5 @@ Quote Maker editor and PDF pages, ExoiDuino editor, PlateQuote editor and PDF. *
 - City, or "remote OK".
 - ITC-CSCC 2019: paper title (not found in the published table of contents under this name).
 - A current CV PDF without private details (replaces the "Request CV" mailto).
+- A board of the owner's own for a hardware card (KiCad files, renders or photos), so "I design the circuit" has
+  proof on the page.

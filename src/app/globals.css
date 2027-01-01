@@ -20,6 +20,8 @@ strong { color: var(--text); font-weight: 600; }
 
 .skip { position: absolute; left: 12px; top: -64px; z-index: 10; padding: 10px 16px; border-radius: 8px; background: var(--text); color: var(--bg); }
 .skip:focus { top: 12px; }
+/* Visually hidden, still read by screen readers. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Buttons */
 .btn {
@@ -41,7 +43,8 @@ h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.
 .headline { margin: 22px 0 0; font-size: clamp(28px, 7.4vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; color: var(--text); max-width: 20ch; }
 .avail { margin: 22px 0 0; font-size: 14.5px; font-weight: 500; color: var(--body); }
 .side .cta { margin-top: 24px; }
-.cv { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.addr { margin: 12px 0 0; font-size: 14.5px; font-weight: 500; color: var(--body); user-select: all; overflow-wrap: anywhere; }
+.cv { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
 .cv:hover { text-decoration: underline; }
 .toc { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .toc a { display: flex; align-items: center; gap: 12px; padding: 6px 0; color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500; }
@@ -56,9 +59,11 @@ h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.
   }
   .headline { font-size: clamp(30px, 2.5vw, 36px); }
   .toc { flex-direction: column; flex-wrap: nowrap; gap: 2px; margin: auto 0 0; padding-top: 32px; }
-  .toc a::before { content: ''; width: 16px; height: 1px; background: currentColor; transition: width 0.15s; }
+  /* The marker is always 32x2 and scaled, so the current link grows it without moving the text. */
+  .toc a::before { content: ''; flex: none; width: 32px; height: 2px; background: currentColor; transform: scale(0.5); transform-origin: left center; }
   .toc a[aria-current='true'] { font-weight: 600; }
-  .toc a[aria-current='true']::before { width: 32px; height: 2px; }
+  .toc a[aria-current='true']::before { transform: none; }
+  @media (prefers-reduced-motion: no-preference) { .toc a::before { transition: transform 0.15s; } }
   main { padding: clamp(40px, 7vh, 72px) clamp(32px, 5vw, 80px) 96px; }
   main > * { max-width: 880px; }
 }
@@ -67,7 +72,7 @@ h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 32px 0 0; background: var(--border); border-block: 1px solid var(--border); }
 .facts > div { padding: 16px 16px 16px 0; background: var(--bg); }
 .facts > div:nth-child(even) { padding-left: 16px; }
-.facts dt { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.facts dt { font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .facts dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; }
 .facts dd strong, .facts dd span { display: block; }
 .facts dd span { color: var(--muted); }
@@ -80,6 +85,15 @@ h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.
 
 /* Sections */
 section { padding-top: 56px; }
+/* Each section opens with a rule that starts as a short accent trace, the same 32x2 mark as the current nav link. */
+section h2::before {
+  content: ''; display: block; height: 2px; margin-bottom: 20px;
+  background:
+    linear-gradient(var(--trace), var(--trace)) 0 0 / 32px 2px no-repeat,
+    linear-gradient(var(--border), var(--border)) 32px 0.5px / calc(100% - 32px) 1px no-repeat;
+}
+/* Selected work sits right under the fact row, whose border already closes that block. */
+#work h2::before { display: none; }
 section h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 20px; }
 @media (min-width: 1024px) { section { padding-top: 72px; } #work { padding-top: 48px; } }
 
@@ -94,20 +108,17 @@ section h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-he
 .out { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; text-decoration: none; }
 .out:hover { text-decoration: underline; }
 .visuals { display: grid; gap: 16px; margin-top: 18px; }
-.shots { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; min-width: 0; }
-.shot { width: 100%; }
-.shot.tall { max-width: 260px; }
+/* The lead shot fills the card but never goes above its real pixel width (--w, set by Shot), so its text stays sharp. */
+.lead { min-width: 0; }
+.lead .shot { max-width: min(100%, var(--w, 100%)); }
+/* Thumbnails are 200px tall: each is as wide as its aspect ratio (--ar, set by Shot) says, and wraps when narrow. */
+.shots { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; min-width: 0; }
+.shots .shot { flex: none; width: calc(var(--ar, 1) * 200px); max-width: 100%; }
 .shot, .diagram, .exp-shots figure { margin: 0; }
 .shot a { display: block; border-radius: 8px; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
-/* From 640px the shots share one row at equal height: each figure grows by its aspect ratio (--ar, set by Shot),
-   and the row is capped (--sum, set by Project) so portrait pairs don't get taller than ~340px. */
-@media (min-width: 640px) {
-  .project { padding: 26px 28px; }
-  .shots { flex-direction: row; align-items: flex-start; max-width: calc(var(--sum, 3) * 340px); }
-  .shot, .shot.tall { flex: var(--ar, 1) 1 0; min-width: 0; max-width: none; width: auto; }
-}
+@media (min-width: 640px) { .project { padding: 26px 28px; } }
 
 /* Diagrams */
 .diagrams { min-width: 0; container-type: inline-size; }
@@ -141,14 +152,15 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .exp-head .when { grid-column: 2; grid-row: 1; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .exp p { margin: 8px 0 0; max-width: 60ch; }
 .exp-shots { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
-.exp-shots img { display: block; height: 120px; width: auto; max-width: 100%; border-radius: 6px; border: 1px solid var(--border); }
-.sub-h { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
+.exp-shots img { display: block; height: 160px; width: auto; max-width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+.sub-h { font-size: 16.5px; font-weight: 650; color: var(--text); margin: 32px 0 12px; }
 .edu { padding-bottom: 4px; }
 
 /* Skills, contact */
 .skills { display: grid; gap: 20px; }
 @media (min-width: 720px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; } }
-.skills h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.skills h3 { font-size: 15px; font-weight: 650; color: var(--text); margin-bottom: 10px; }
+@media (min-width: 1024px) { .contact-cta .btn:not(.primary) { display: none; } }
 .contact-lede { margin: 0 0 20px; max-width: 60ch; font-size: 17px; color: var(--body); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
 .foot a { color: var(--muted); }

@@ -52,18 +52,24 @@ export const Stack = defineComponent({
 
 export const Shot = defineComponent({
   name: 'Shot',
-  description: 'A screenshot with demo data. src is relative to public/ (no leading slash). width and height are the real pixel size.',
+  description:
+    'A screenshot with demo data. src is relative to public/ (no leading slash). width and height are the real pixel size. The first Shot of a project is its lead: shown at full card width (never above its real size), so make it a crop that is readable at that size. full, when set, is the uncropped image the lead was cut from; the link opens it.',
   props: z.object({
     src: z.string(),
     alt: z.string(),
     caption: z.string(),
     width: z.number(),
     height: z.number(),
+    full: z.string().optional(),
   }),
   component: ({ props }) => (
-    <figure className={props.width > props.height ? 'shot wide' : 'shot tall'} style={{ '--ar': (props.width / props.height).toFixed(3) } as React.CSSProperties}>
-      <a href={`${BASE}/${props.src}`} target="_blank" rel="noopener noreferrer" title="Open full size">
+    <figure
+      className={props.width > props.height ? 'shot wide' : 'shot tall'}
+      style={{ '--ar': (props.width / props.height).toFixed(3), '--w': `${props.width}px` } as React.CSSProperties}
+    >
+      <a href={`${BASE}/${props.full ?? props.src}`} target="_blank" rel="noopener noreferrer">
         <img src={`${BASE}/${props.src}`} alt={props.alt} width={props.width} height={props.height} loading="lazy" decoding="async" />
+        <span className="vh"> (opens the full-size image in a new tab)</span>
       </a>
       <figcaption>{props.caption}</figcaption>
     </figure>
@@ -116,13 +122,8 @@ export const Project = defineComponent({
   component: ({ props, renderNode }) => {
     const visuals: { typeName?: string; props?: unknown }[] = props.visuals ?? []
     const diagrams = visuals.filter((v) => v.typeName === 'Diagram')
-    const shots = visuals.filter((v) => v.typeName !== 'Diagram')
-    // Sum of the shots' aspect ratios: CSS caps the row at sum x 340px so the row height stays <= ~340px.
-    const ratio = (v: { props?: unknown }) => {
-      const p = v.props as { width?: number; height?: number } | undefined
-      return (p?.width ?? 1) / (p?.height ?? 1)
-    }
-    const sum = shots.reduce((s, v) => s + ratio(v), 0)
+    // The first shot is the lead (full card width, readable); the rest sit below it as 200px-tall thumbnails.
+    const [lead, ...shots] = visuals.filter((v) => v.typeName !== 'Diagram')
     return (
       <article className="project">
         <h3>{props.title}</h3>
@@ -133,7 +134,8 @@ export const Project = defineComponent({
         {visuals.length > 0 && (
           <div className="visuals">
             {diagrams.length > 0 && <div className="diagrams">{renderNode(diagrams)}</div>}
-            {shots.length > 0 && <div className="shots" style={{ '--sum': sum.toFixed(3) } as React.CSSProperties}>{renderNode(shots)}</div>}
+            {lead && <div className="lead">{renderNode(lead)}</div>}
+            {shots.length > 0 && <div className="shots">{renderNode(shots)}</div>}
           </div>
         )}
         {renderNode(props.links)}

@@ -7,7 +7,8 @@ import { Skills } from '../site/Skills'
 import { GitHubIcon, LinkedInIcon } from '../site/Icons'
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
-const EMAIL = 'mailto:riegojere@gmail.com'
+const ADDRESS = 'riegojere@gmail.com'
+const EMAIL = `mailto:${ADDRESS}`
 // TODO(cv): point this at a CV PDF once a clean one exists (no home address, birth date or phone number).
 const CV_REQUEST = 'mailto:riegojere@gmail.com?subject=CV%20request'
 const LINKEDIN = 'https://www.linkedin.com/in/riego-terte-210164173/'
@@ -53,6 +54,8 @@ export default function Home() {
                 <GitHubIcon />
               </a>
             </div>
+            {/* The address as text too: a mailto button does nothing on a machine with no mail app. */}
+            <p className="addr">{ADDRESS}</p>
             <a className="cv" href={CV_REQUEST}>
               <FileText size={16} strokeWidth={2} aria-hidden="true" />
               Request my CV by email
@@ -107,8 +110,8 @@ export default function Home() {
                 </div>
                 <div className="exp-shots">
                   <figure>
-                    <img src={`${BASE}/experience/itc-cscc-presenting.webp`} alt="Three attendees wearing badges in front of the ITC-CSCC 2019 backdrop in Jeju" width={800} height={800} loading="lazy" decoding="async" />
-                    <figcaption>At ITC-CSCC 2019</figcaption>
+                    <img src={`${BASE}/experience/itc-cscc-presenting.webp`} alt="Riego Jeremy Terte, on the left, with two other attendees wearing badges in front of the ITC-CSCC 2019 backdrop in Jeju" width={800} height={800} loading="lazy" decoding="async" />
+                    <figcaption>Me on the left, at ITC-CSCC 2019</figcaption>
                   </figure>
                   <figure>
                     <img src={`${BASE}/experience/itc-cscc-materials.webp`} alt="The ITC-CSCC 2019 programme booklet and a name badge on a table" width={900} height={510} loading="lazy" decoding="async" />
@@ -140,10 +143,11 @@ export default function Home() {
           <section id="contact" aria-labelledby="contact-h">
             <h2 id="contact-h">Contact</h2>
             <p className="contact-lede">Hiring for an engineering role, or want to talk about a project? Email is the quickest way to reach me.</p>
-            <div className="cta">
+            {/* From 1024px the sticky sidebar already shows LinkedIn, GitHub and Request CV: CSS hides the repeats. */}
+            <div className="cta contact-cta">
               <a className="btn primary" href={EMAIL}>
                 <Mail size={17} strokeWidth={2} aria-hidden="true" />
-                riegojere@gmail.com
+                {ADDRESS}
               </a>
               <a className="btn" href={LINKEDIN} {...ext}>
                 <LinkedInIcon />

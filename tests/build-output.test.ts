@@ -39,7 +39,7 @@ describe.skipIf(!have)('out/index.html', () => {
     expect(names).toEqual([])
   })
 
-  it.each(['Your Portfolio', 'Kanagawa Theme', 'resume.pdf'])('does not contain %s', (s) => expect(html).not.toContain(s))
+  it.each(['Your Portfolio', 'Kanagawa Theme', 'resume.pdf', 'PDF generation'])('does not contain %s', (s) => expect(html).not.toContain(s))
 
   // Hiring audience (PRODUCT.md, 2026-12-30)
   it.each([
@@ -50,6 +50,24 @@ describe.skipIf(!have)('out/index.html', () => {
   ])('first screen has %s', (s) => expect(html).toContain(esc(s)))
 
   it.each(['facebook.com', 'twitter.com', 'x.com/'])('does not link %s', (s) => expect(html).not.toContain(s))
+
+  // Review fixes, 2027-01-01
+  it('shows the email address as text in the sidebar, not only behind a mailto', () => {
+    const side = html.match(/<header class="side">(.*?)<\/header>/)?.[1] ?? ''
+    expect(side).toContain('<p class="addr">riegojere@gmail.com</p>')
+  })
+
+  it('has a link preview: og and twitter image point at og.png, which exists', () => {
+    for (const p of ['property="og:image"', 'name="twitter:image"']) {
+      expect(html).toMatch(new RegExp(`<meta ${p} content="https://riegojerey\\.github\\.io/Homepage/og\\.png"`))
+    }
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"')
+    expect(existsSync(join(out, 'og.png'))).toBe(true)
+  })
+
+  it('every project with screenshots leads with one at full card width', () => {
+    expect(html.match(/<div class="lead">/g)?.length).toBe(3)
+  })
 
   it('lists hardware proof before the in-development app', () => {
     const at = (t: string) => html.indexOf(esc(t))
